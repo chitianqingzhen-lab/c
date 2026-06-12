@@ -1,0 +1,5 @@
+import { DesktopShell } from '@/components/layout/desktop-shell';
+import { Card, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { attendance, assignments } from '@/lib/queries/demo-data';
+export default async function TeacherStudentPage({ params }: { params: Promise<{id:string}> }){ const { id } = await params; return <DesktopShell title="生徒詳細" mode="teacher"><Card><p className="text-sm text-slate-500">{id}</p><h2 className="text-2xl font-black">佐藤 あおい</h2><p>担当 class_subject または担任関係に基づいて表示されます。</p></Card><div className="mt-6 grid gap-4 lg:grid-cols-2"><Card><CardTitle>課題状況</CardTitle>{assignments.slice(0,5).map(a=><div className="flex justify-between border-b py-3 dark:border-slate-800" key={a.id}><span>{a.title}</span><Badge tone={a.status==='submitted'?'ok':'warning'}>{a.status}</Badge></div>)}</Card><Card><CardTitle>出席危険度</CardTitle>{attendance.map(a=><div key={a.subject} className="border-b py-3 dark:border-slate-800"><Badge tone={a.level}>{a.subject}</Badge><p className="mt-2 text-sm">{a.messages.join(' / ') || 'OK'}</p></div>)}</Card></div></DesktopShell> }

@@ -1,0 +1,4 @@
+import type React from 'react';
+import { cn } from '@/lib/utils/cn';
+import type { RiskLevel } from '@/types/app';
+export function Badge({ className, tone='slate', ...props }: React.HTMLAttributes<HTMLSpanElement> & { tone?: RiskLevel|'slate'|'blue'|'amber'|'rose'|'green' }) { const tones = { critical:'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-200', warning:'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-200', ok:'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-200', slate:'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200', blue:'bg-blue-100 text-blue-700', amber:'bg-amber-100 text-amber-800', rose:'bg-rose-100 text-rose-700', green:'bg-emerald-100 text-emerald-700' }; return <span className={cn('inline-flex items-center rounded-full px-2.5 py-1 text-xs font-bold', tones[tone], className)} {...props} />; }
