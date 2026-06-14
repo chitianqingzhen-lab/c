@@ -54,8 +54,10 @@ npm run seed:demo-users
 全 public テーブルで RLS を enable し、default deny を採用しています。主な helper function は以下です。
 
 - `current_school_id()`: ログインユーザーの学校を返す
-- `has_role(role_name text)`: ロール保持確認
-- `is_school_admin()`: 学校管理者確認
+- `has_role(role_name text, school_id uuid)`: 指定学校に scope したロール保持確認
+- `has_role(role_name text)`: ログインユーザーの学校に scope したロール保持確認
+- `is_school_admin(school_id uuid)`: 指定学校に scope した学校管理者確認
+- `is_school_admin()`: ログインユーザーの学校に scope した学校管理者確認
 - `teaches_class_subject(class_subject_id uuid)`: 担当 class_subject 確認
 - `is_class_member(class_id uuid)`: 生徒本人のクラス所属確認
 - `is_homeroom_teacher(class_id uuid)`: 担任クラス確認
