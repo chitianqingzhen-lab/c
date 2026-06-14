@@ -1,0 +1,3 @@
+import * as React from 'react';
+import { cn } from '@/lib/utils/cn';
+export function Button({ className, variant='primary', ...props }: React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: 'primary'|'secondary'|'ghost'|'danger' }) { const variants = { primary:'bg-brand-600 text-white hover:bg-brand-500', secondary:'bg-white text-slate-900 ring-1 ring-slate-200 hover:bg-slate-50 dark:bg-slate-900 dark:text-white dark:ring-slate-800', ghost:'hover:bg-slate-100 dark:hover:bg-slate-900', danger:'bg-rose-600 text-white hover:bg-rose-500' }; return <button className={cn('inline-flex min-h-11 items-center justify-center rounded-2xl px-4 py-2 text-sm font-semibold transition disabled:opacity-50', variants[variant], className)} {...props} />; }

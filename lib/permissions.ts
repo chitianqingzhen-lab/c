@@ -1,0 +1,3 @@
+import type { AppUser } from '@/types/app';
+export function canReadStudentData(actor: AppUser, target: AppUser, classSubjectId?: string) { if (actor.school_id !== target.school_id) return false; if (actor.role === 'school_admin') return true; if (actor.role === 'student') return actor.id === target.id; if (actor.role === 'homeroom_teacher') return actor.class_id === target.class_id; if (actor.role === 'teacher') return Boolean(classSubjectId?.startsWith('cs-')); return false; }
+export function canManageSchool(actor: AppUser, schoolId: string) { return actor.role === 'school_admin' && actor.school_id === schoolId; }

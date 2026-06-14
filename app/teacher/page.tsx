@@ -1,0 +1,7 @@
+import Link from 'next/link';
+import { DesktopShell } from '@/components/layout/desktop-shell';
+import { Card, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Table, Td, Th } from '@/components/ui/table';
+const students=[{id:'student1',name:'佐藤 あおい',class:'2年A',risk:'critical',reason:'数学の条件確認・期限切れ課題'},{id:'student2',name:'鈴木 ひなた',class:'2年A',risk:'warning',reason:'必要出席まであと1回'},{id:'student3',name:'田中 そら',class:'2年B',risk:'ok',reason:'大きな確認事項なし'}];
+export default function TeacherPage(){ return <DesktopShell title="今週対応が必要な生徒" mode="teacher"><div className="grid gap-4 lg:grid-cols-3"><Card><CardTitle>未提出</CardTitle><p className="text-3xl font-black">12件</p></Card><Card><CardTitle>未回答質問</CardTitle><p className="text-3xl font-black">3件</p></Card><Card><CardTitle>出席確認</CardTitle><p className="text-3xl font-black">5名</p></Card></div><Card className="mt-6"><Table><thead><tr><Th>生徒</Th><Th>クラス</Th><Th>状態</Th><Th>対応理由</Th></tr></thead><tbody>{students.map(s=><tr key={s.id}><Td><Link className="font-bold text-brand-600" href={`/teacher/students/${s.id}`}>{s.name}</Link></Td><Td>{s.class}</Td><Td><Badge tone={s.risk as any}>{s.risk}</Badge></Td><Td>{s.reason}</Td></tr>)}</tbody></Table></Card><Card className="mt-6"><CardTitle>未回答質問</CardTitle><Link href="/teacher/questions/q2" className="mt-3 block rounded-2xl bg-slate-50 p-4 font-bold dark:bg-slate-800">次回スクーリングの持ち物</Link></Card></DesktopShell> }
